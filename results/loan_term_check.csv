@@ -1,0 +1,4 @@
+"Model","AUC_with_term","AUC_without_term"
+"Logit",0.87,0.689
+"Random forest",0.956,0.665
+"Boosting",0.956,0.699
