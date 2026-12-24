@@ -1,0 +1,9 @@
+# The SBA file is 255 MB, over GitHub's 100 MB limit. The README has the download link
+data/*
+!data/README.md
+
+# R
+.RData
+.Rhistory
+.Rproj.user/
+Rplots.pdf
