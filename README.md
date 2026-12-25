@@ -45,6 +45,8 @@ flowchart LR
     F --> G[Refit 6 models]
     G --> H[Final results]
     E --> H
+    H ~~~ P[" "]:::hidden ~~~ Q[" "]:::hidden
+    classDef hidden fill:none,stroke:none,color:transparent
 ```
 
 1. **Clean:** start with 545,751 loans, then keep those that were paid in full or charged off and whose full term had ended by FY2026. That leaves 317,457 loans.
