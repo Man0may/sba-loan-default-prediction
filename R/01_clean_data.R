@@ -1,4 +1,3 @@
-# Manomay Bhavani and Adithya Menon
 # Predicting default on SBA 7(a) loans
 # Part 1: data cleaning
 #
