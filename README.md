@@ -2,6 +2,8 @@
 
 Can you tell which small business loans will be charged off using what is known at approval? This project compares six classifiers in R on SBA loans approved in FY2010–FY2019.
 
+![R 4.x](https://img.shields.io/badge/R-4.x-276DC3) ![Models 6 compared](https://img.shields.io/badge/Models-6_compared-2B6CB0) ![Loans 20,000](https://img.shields.io/badge/Loans-20%2C000-2B6CB0) ![Data SBA 7(a)](https://img.shields.io/badge/Data-SBA_7%28a%29-555555)
+
 **The main finding is a data leak.** Boosting and random forest both reach a test AUC of 0.96, but most of that comes from one variable, loan term. Without it, boosting falls to 0.70 and random forest to 0.67.
 
 ![Test AUC with and without loan term](figures/auc_with_and_without_term.png)
@@ -32,6 +34,18 @@ Accuracy says little here, because predicting that no loan defaults would alread
 ![Boosting: 10 most important variables](figures/variable_importance.png)
 
 ## Method
+
+```mermaid
+flowchart LR
+    A[545,751 loans] --> B[Clean:<br/>317,457 loans]
+    B --> C[Sample:<br/>20,000 loans]
+    C --> D[Train 70%]
+    C --> E[Test 30%]
+    D --> F[Tune on a<br/>validation set]
+    F --> G[Refit 6 models]
+    G --> H[Final results]
+    E --> H
+```
 
 1. **Clean:** start with 545,751 loans, then keep those that were paid in full or charged off and whose full term had ended by FY2026. That leaves 317,457 loans.
 2. **Sample and split:** draw 20,000 loans, with 70% for training and 30% for testing.
@@ -65,7 +79,7 @@ The scripts write the tables to `results/` and the charts to `figures/`. The mod
 
 ## Credits
 
-Built by Manomay Bhavani and Adithya Menon for ECON 432 (Applied Machine Learning) at the University of Maryland, Fall 2026.
+Team project for ECON 432 (Applied Machine Learning) at the University of Maryland, Fall 2026.
 
 - **Data:** U.S. Small Business Administration, [7(a) & 504 FOIA data](https://data.sba.gov/dataset/7a-504-foia), as of September 30, 2026
 - **Based on:** Li, M., Mickel, A., & Taylor, S. (2018). ["Should This Loan be Approved or Denied?": A Large Dataset with Class Assignment Guidelines](https://doi.org/10.1080/10691898.2018.1434342). *Journal of Statistics Education*, 26(1), 55–66.
